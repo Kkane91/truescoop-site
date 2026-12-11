@@ -224,6 +224,7 @@ const D=[1,2,3,4];
 const F=[{k:'w',n:'Weekly',v:25,x:5,per:4,u:'per visit'},{k:'t',n:'Twice a week',v:20,x:4,per:8,u:'per visit'},{k:'b',n:'Every other week',v:35,x:6,per:2,u:'per visit'},{k:'m',n:'Monthly',v:60,x:10,per:1,u:'per visit'},{k:'o',n:'One-time cleanup',v:125,x:0,per:0,u:'starting price'}];
 const Y=[{k:'s',n:'Up to ¼ acre',v:0},{k:'h',n:'About ½ acre',v:5},{k:'a',n:'1 acre',v:10}];
 const st={dogs:1,freq:'w',yard:'s'};
+let touched=false;
 const slot=document.getElementById('quote-slot');
 slot.appendChild(document.getElementById('qtpl').content.cloneNode(true));
 const pills={dogs:D.map(d=>({id:d,n:d===4?'4+':String(d)})),freq:F.map(f=>({id:f.k,n:f.n})),yard:Y.map(y=>({id:y.k,n:y.n}))};
@@ -239,13 +240,13 @@ document.getElementById('pu').textContent=f.u;
 document.getElementById('pn').textContent=(f.per?('$'+per*f.per+' every 4 weeks, billed automatically. Cancel anytime.'):'Price depends on how long since the last scoop. We confirm before we start.')+(st.dogs===4?' More than 4 dogs? Text us for a custom price.':'');
 document.getElementById('bookq').textContent=f.k==='o'?'Book my cleanup':'Book '+f.n.toLowerCase()+' service';
 const plan=f.k==='o'?'a one-time yard cleanup':f.n.toLowerCase()+' service';
-const msg='Hi Kris! I found TrueScoop online and I\'m interested in '+plan+' for '+st.dogs+(st.dogs===4?'+':'')+' dog'+(st.dogs>1?'s':'')+' ('+y.n.replace('¼','1/4').replace('½','1/2')+' yard). The site quoted $'+per+(f.k==='o'?'+':' per visit')+'. My address is: ';
+const msg=!touched?'Hi Kris! I found TrueScoop online and I\'m interested in getting my yard scooped. I have ___ dog(s). My address is: ':'Hi Kris! I found TrueScoop online and I\'m interested in '+plan+' for '+st.dogs+(st.dogs===4?'+':'')+' dog'+(st.dogs>1?'s':'')+' ('+y.n.replace('¼','1/4').replace('½','1/2')+' yard). The site quoted $'+per+(f.k==='o'?'+':' per visit')+'. My address is: ';
 const sms='sms:+14438239696?&body='+encodeURIComponent(msg);
 document.querySelectorAll('a.smsl').forEach(a=>{a.href=sms;});
 }
 document.getElementById('quote').addEventListener('click',e=>{
 const b=e.target.closest('.pills button');if(!b)return;
-const box=b.parentElement,k=box.dataset.k;st[k]=k==='dogs'?Number(b.dataset.v):b.dataset.v;draw();
+touched=true;const box=b.parentElement,k=box.dataset.k;st[k]=k==='dogs'?Number(b.dataset.v):b.dataset.v;draw();
 const nb=box.querySelector('[data-v="'+b.dataset.v+'"]');if(nb)nb.focus();
 });
 document.getElementById('ptab').innerHTML=F.map(f=>'<tr><td>'+f.n+'</td><td class="n">$'+f.v+(f.k==='o'?'+':'')+'</td><td class="n">'+(f.x?'+$'+f.x:'Included')+'</td></tr>').join('');
