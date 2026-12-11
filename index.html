@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TrueScoop Pet Waste Removal</title>
-<meta name="description" content="TrueScoop is Bel Air, MD's locally owned dog poop removal service. Weekly yard scooping from $25 a visit, no contracts, gate photo after every visit. Serving Bel Air, Fallston, Forest Hill, Abingdon, Jarrettsville and Churchville.">
+<meta name="description" content="TrueScoop is Bel Air, MD's locally owned dog poop removal service. Weekly yard scooping from $20 a visit, no contracts, photo after every visit. Based in Bel Air North, serving Bel Air, Forest Hill, Churchville and nearby Harford County.">
 <meta property="og:title" content="TrueScoop Pet Waste Removal · Bel Air, MD">
-<meta property="og:description" content="Weekly dog poop scooping from $25 a visit. No contracts. Book online in 2 minutes.">
+<meta property="og:description" content="Weekly dog poop scooping from $20 a visit. First scoop free. No contracts.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%232E5E3A'/%3E%3Ctext x='50' y='66' text-anchor='middle' font-family='Arial' font-weight='900' font-size='48' fill='%23E9B44C'%3ET%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="Website for TrueScoop Pet Waste Removal, a local dog poop scooping service in Bel Air, Maryland. Visitors see an illustrated backyard, build an instant price quote by dogs, visit frequency and yard size, and read how service works, the towns served and common questions. Text buttons open a pre-written message with the chosen quote. Green, gold and cream hometown badge style, like a small-business landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,7 +46,7 @@ nav .call{color:var(--gold);font-weight:900;white-space:nowrap;text-decoration:n
 <nav>
 <div class="wrap">
 <a class="brand" href="#top"><svg width="36" height="36" viewBox="0 0 200 200" aria-hidden="true"><use href="#badge"/></svg>TrueScoop</a>
-<div class="links"><a href="#quote">Pricing</a><a href="#how">How it works</a><a href="#area">Service area</a><a href="#faq">FAQ</a><a class="call smsl" href="sms:+14438239696">Text (443) 823-9696</a><a class="btn" style="min-height:44px;padding:0 18px;color:#1E2B22" href="/start">Book now</a></div>
+<div class="links"><a href="#quote">Pricing</a><a href="#how">How it works</a><a href="#area">Service area</a><a href="#faq">FAQ</a><a class="call" href="tel:+14438239696">(443) 823-9696</a><a class="btn" style="min-height:44px;padding:0 18px;color:#1E2B22" href="https://client.sweepandgo.com/truescoop-ea9a4/register">Book online</a></div>
 </div>
 </nav>
 
@@ -81,7 +81,7 @@ nav .call{color:var(--gold);font-weight:900;white-space:nowrap;text-decoration:n
 <div>
 <h1>A clean yard every week. Without lifting a scoop.</h1>
 <p class="lead">TrueScoop is Bel Air's locally owned pet waste removal service. We scoop the whole yard, bag it, latch your gate and text you a photo when we're done.</p>
-<div class="offer">Weekly service from <b>$25 a visit</b> · no contracts · book by text in 1 minute</div>
+<div class="offer"><b>Your first scoop is free</b> with any recurring plan · then from $20 a visit · no contracts</div>
 <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#quote">Get my price</a><a class="btn smsl" style="background:transparent;border:2px solid var(--g2);color:var(--g2)" href="sms:+14438239696">Text us for a quote</a></div>
 </div>
 <div id="quote-slot"></div>
@@ -102,6 +102,7 @@ nav .call{color:var(--gold);font-weight:900;white-space:nowrap;text-decoration:n
 .qcard{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;border:1px solid var(--line);box-shadow:0 2px 0 var(--line)}
 .qcard h2{font-size:26px;margin-bottom:12px}
 .qrow{display:grid;gap:6px;margin-bottom:14px}
+.qrow[hidden]{display:none}
 .qrow label{font-weight:700;font-size:15px}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .pills button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
@@ -117,9 +118,10 @@ nav .call{color:var(--gold);font-weight:900;white-space:nowrap;text-decoration:n
 <div class="qrow"><label id="l-dogs">How many dogs?</label><div class="pills" role="group" aria-labelledby="l-dogs" data-k="dogs"></div></div>
 <div class="qrow"><label id="l-freq">How often?</label><div class="pills" role="group" aria-labelledby="l-freq" data-k="freq"></div></div>
 <div class="qrow"><label id="l-yard">Yard size</label><div class="pills" role="group" aria-labelledby="l-yard" data-k="yard"></div></div>
+<div class="qrow" id="row-cond" hidden><label id="l-cond">When was the yard last scooped?</label><div class="pills" role="group" aria-labelledby="l-cond" data-k="cond"></div></div>
 <div class="price"><span class="big" id="pv"></span><span id="pu"></span></div>
 <div class="qnote" id="pn"></div>
-<a class="btn" id="bookq" style="width:100%" href="/start">Book now</a>
+<a class="btn" id="bookq" style="width:100%" href="https://client.sweepandgo.com/truescoop-ea9a4/register">Book online</a>
 <p style="text-align:center;margin:10px 0 0;font-size:15px"><a class="smsl" href="sms:+14438239696" style="font-weight:900">Text us this quote</a> or call <a href="tel:+14438239696" style="font-weight:900;white-space:nowrap">(443) 823-9696</a></p>
 </section>
 </template>
@@ -139,7 +141,7 @@ nav .call{color:var(--gold);font-weight:900;white-space:nowrap;text-decoration:n
 <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#2E5E3A"/><path d="M16 30h24M28 18v24" stroke="#E9B44C" stroke-width="5" stroke-linecap="round"/></svg><h3>Pick your plan</h3><p>Weekly, twice a week, every other week or a one-time cleanup. No contract.</p></li>
 <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#2E5E3A"/><path d="M14 38 L28 16 L42 38Z" fill="none" stroke="#E9B44C" stroke-width="4" stroke-linejoin="round"/></svg><h3>We walk the whole yard</h3><p>Corners, along the fence, under the deck. Tools are sanitized between every yard.</p></li>
 <li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#2E5E3A"/><rect x="17" y="18" width="22" height="24" rx="3" fill="none" stroke="#E9B44C" stroke-width="4"/><path d="M22 18v-4h12v4" stroke="#E9B44C" stroke-width="4" fill="none"/></svg><h3>Bagged and gone</h3><p>Double-bagged into your outdoor trash can, lid closed.</p></li>
-<li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#2E5E3A"/><path d="M17 29 L25 37 L40 20" stroke="#E9B44C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Gate latched, photo sent</h3><p>Every visit ends with a photo of your latched gate texted to you.</p></li>
+<li><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#2E5E3A"/><path d="M17 29 L25 37 L40 20" stroke="#E9B44C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Gate latched, photo sent</h3><p>Every visit ends with a photo texted to you: your latched gate, or the clean yard if there's no gate.</p></li>
 </ol>
 </div></section>
 
@@ -160,7 +162,10 @@ nav .call{color:var(--gold);font-weight:900;white-space:nowrap;text-decoration:n
 <tbody id="ptab"></tbody>
 </table></div>
 <p style="margin:14px 0 0;font-size:15px">Yards about ½ acre add $5 a visit; about 1 acre add $10.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="btn" href="/start">Book now</a><a class="btn" style="background:transparent;border:2px solid var(--g2);color:var(--g2)" href="#quote">Calculate my price</a></div>
+<p style="margin:6px 0 0;font-size:15px"><b>First scoop's on us:</b> start any recurring plan and your first visit is free (one per household). If your yard needs an initial cleanup first, we take $25 off it instead.</p>
+<p style="margin:6px 0 0;font-size:15px">One-time cleanups for up to 3 dogs: $60 if the yard was scooped in the last 2 weeks, $90 for 2 to 6 weeks, and from $125 for longer (we quote first).</p>
+<p style="margin:6px 0 0;font-size:15px">Most of Bel Air pays no travel fee. Homes 5 to 8 driving miles from our base add $5 a visit; 8 to 12 miles add $10. We waive it once 3 neighbors near you sign up, so tell your friends.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="btn" href="https://client.sweepandgo.com/truescoop-ea9a4/register">Book online</a><a class="btn" style="background:transparent;border:2px solid var(--g2);color:var(--g2)" href="#quote">Calculate my price</a></div>
 </div></section>
 
 <style>
@@ -175,8 +180,10 @@ nav .call{color:var(--gold);font-weight:900;white-space:nowrap;text-decoration:n
 <section class="band" id="area"><div class="wrap area">
 <div>
 <h2>Proudly local to Harford County</h2>
-<p>We keep our routes tight so we're never late. If you're near one of these towns, ask us. We're adding streets every week.</p>
-<ul class="towns"><li>Bel Air</li><li>Fallston</li><li>Forest Hill</li><li>Abingdon</li><li>Jarrettsville</li><li>Churchville</li></ul>
+<p>We're based in Bel Air North and keep our routes tight, so we're never late. Not sure if you're covered? Text us your street.</p>
+<ul class="towns"><li>Bel Air</li><li>Bel Air North</li><li>Hickory</li><li>Fountain Green</li><li>Forest Hill</li><li>Churchville</li></ul>
+<p style="margin:16px 0 0;font-weight:700">Also served, with a small travel fee:</p>
+<ul class="towns" style="margin-top:10px"><li style="background:transparent;color:var(--g2);border:2px solid var(--g2)">Bel Air South</li><li style="background:transparent;color:var(--g2);border:2px solid var(--g2)">Fallston</li><li style="background:transparent;color:var(--g2);border:2px solid var(--g2)">Abingdon</li><li style="background:transparent;color:var(--g2);border:2px solid var(--g2)">Jarrettsville</li><li style="background:transparent;color:var(--g2);border:2px solid var(--g2)">Benson</li></ul>
 </div>
 <div class="owner">
 <div class="ph">Photo of Kris and pup goes here</div>
@@ -193,8 +200,8 @@ nav .call{color:var(--gold);font-weight:900;white-space:nowrap;text-decoration:n
 <section class="band alt" id="faq"><div class="wrap faq">
 <h2>Questions neighbors ask</h2>
 <div style="margin-top:16px">
-<details open><summary>Do I need to be home?</summary><p>No. Just make sure we can get into the yard and your dogs are inside during your service window. We'll text you a photo of the latched gate when we leave.</p></details>
-<details><summary>Is there a contract?</summary><p>Never. Cancel anytime by text or email and service stops at the end of your current 4-week billing period.</p></details>
+<details open><summary>Do I need to be home?</summary><p>No. Just make sure we can get into the yard and your dogs are inside during your service window. We'll text you a photo when we leave, showing the latched gate if you have one.</p></details>
+<details><summary>Is there a contract?</summary><p>Never. Plans renew every 4 weeks until you cancel, and you can cancel anytime online, by email or by text. We'll finish the visits you've already paid for, and you won't be charged again.</p></details>
 <details><summary>What happens when it snows?</summary><p>We scoop in most weather. If snow or ice covers the yard or it isn't safe, we'll skip or reschedule and let you know.</p></details>
 <details><summary>What if you miss a spot?</summary><p>Tell us within 24 hours and we'll come back to re-scoop it free. That's our guarantee.</p></details>
 <details><summary>Where does the waste go?</summary><p>We double-bag it and put it in your outdoor trash can. Haul-away is coming soon for an extra fee.</p></details>
@@ -210,45 +217,46 @@ footer p{margin:6px 0 0}
 </style>
 <footer class="band"><div class="wrap">
 <div style="display:flex;align-items:center;gap:18px"><svg width="96" height="96" viewBox="0 0 200 200" aria-hidden="true"><use href="#badge"/></svg><div><h2>Ready for a clean yard?</h2><p><a class="smsl" href="sms:+14438239696" style="color:var(--gold);font-weight:900">Text us</a> or call <a href="tel:+14438239696" style="color:var(--gold);font-weight:900;white-space:nowrap">(443) 823-9696</a></p></div></div>
-<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><a class="btn" href="/start">Book now</a><div style="font-size:15px">TrueScoop Pet Waste Removal LLC<br>Bel Air, Maryland · truescoopmd.com</div></div>
+<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><a class="btn" href="https://client.sweepandgo.com/truescoop-ea9a4/register">Book online</a><div style="font-size:15px">TrueScoop Pet Waste Management LLC<br>Bel Air, Maryland · truescoopmd.com</div></div>
 </div></footer>
 <style>
 .mbar{display:none}
 @media(max-width:700px){.mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--g)}.mbar a{flex:1}body{padding-bottom:72px}nav .links a:not(.btn):not(.call){display:none}}
 </style>
-<div class="mbar"><a class="btn" href="/start">Book now</a><a class="btn smsl" style="background:transparent;border:2px solid #F4EFE4;color:#F4EFE4" href="sms:+14438239696">Text us</a></div>
+<div class="mbar"><a class="btn" href="https://client.sweepandgo.com/truescoop-ea9a4/register">Book online</a><a class="btn smsl" style="background:transparent;border:2px solid #F4EFE4;color:#F4EFE4" href="sms:+14438239696">Text us</a></div>
 
 <script>
 {
 const D=[1,2,3,4];
-const F=[{k:'w',n:'Weekly',v:25,x:5,per:4,u:'per visit'},{k:'t',n:'Twice a week',v:20,x:4,per:8,u:'per visit'},{k:'b',n:'Every other week',v:35,x:6,per:2,u:'per visit'},{k:'m',n:'Monthly',v:60,x:10,per:1,u:'per visit'},{k:'o',n:'One-time cleanup',v:125,x:0,per:0,u:'starting price'}];
+const F=[{k:'w',n:'Weekly',v:20,x:3,per:4,u:'per visit'},{k:'t',n:'Twice a week',v:16,x:2,per:8,u:'per visit'},{k:'b',n:'Every other week',v:28,x:4,per:2,u:'per visit'},{k:'m',n:'Monthly',v:45,x:6,per:1,u:'per visit'},{k:'o',n:'One-time cleanup',v:60,x:0,per:0,u:'one-time price'}];
 const Y=[{k:'s',n:'Up to ¼ acre',v:0},{k:'h',n:'About ½ acre',v:5},{k:'a',n:'1 acre',v:10}];
-const st={dogs:1,freq:'w',yard:'s'};
-let touched=false;
+const C=[{k:'q',n:'Within 2 weeks',v:60},{k:'s',n:'2–6 weeks ago',v:90},{k:'d',n:'Longer / after winter',v:125}];
+const st={dogs:1,freq:'w',yard:'s',cond:'q'};
 const slot=document.getElementById('quote-slot');
 slot.appendChild(document.getElementById('qtpl').content.cloneNode(true));
-const pills={dogs:D.map(d=>({id:d,n:d===4?'4+':String(d)})),freq:F.map(f=>({id:f.k,n:f.n})),yard:Y.map(y=>({id:y.k,n:y.n}))};
+const pills={dogs:D.map(d=>({id:d,n:d===4?'4+':String(d)})),freq:F.map(f=>({id:f.k,n:f.n})),yard:Y.map(y=>({id:y.k,n:y.n})),cond:C.map(c=>({id:c.k,n:c.n}))};
 function draw(){
 for(const k in pills){
 const box=document.querySelector('.pills[data-k='+k+']');
 box.innerHTML=pills[k].map(p=>'<button type="button" data-v="'+p.id+'" aria-pressed="'+(String(st[k])===String(p.id))+'">'+p.n+'</button>').join('');
 }
 const f=F.find(x=>x.k===st.freq),y=Y.find(x=>x.k===st.yard);
-const per=f.v+f.x*(st.dogs-1)+(f.k==='o'?y.v*3:y.v);
-document.getElementById('pv').textContent='$'+per;
-document.getElementById('pu').textContent=f.u;
-document.getElementById('pn').textContent=(f.per?('$'+per*f.per+' every 4 weeks, billed automatically. Cancel anytime.'):'Price depends on how long since the last scoop. We confirm before we start.')+(st.dogs===4?' More than 4 dogs? Text us for a custom price.':'');
+const c=C.find(x=>x.k===st.cond);
+document.getElementById('row-cond').hidden=f.k!=='o';
+const per=(f.k==='o'?c.v:f.v)+f.x*(st.dogs-1)+(f.k==='o'?y.v*3:y.v);
+const plus=f.k==='o'&&c.k==='d'?'+':'';
+document.getElementById('pv').textContent='$'+per+plus;
+document.getElementById('pu').textContent=f.k==='o'?(plus?'starting price':'one-time price'):f.u;
+document.getElementById('pn').textContent=(f.per?('Your first visit is free, then $'+per*f.per+' every 4 weeks, billed automatically. Cancel anytime.'):(plus?'Heavy buildup is quoted before we start, so you know the price first.':'Up to 3 dogs included. Want it every week after? Weekly service is $20 a visit, no contract.'))+(st.dogs===4?' More than 4 dogs? Text us for a custom price.':'');
 document.getElementById('bookq').textContent=f.k==='o'?'Book my cleanup':'Book '+f.n.toLowerCase()+' service';
 const plan=f.k==='o'?'a one-time yard cleanup':f.n.toLowerCase()+' service';
-const msg=!touched?'Hi Kris! I found TrueScoop online and I\'m interested in getting my yard scooped. I have ___ dog(s). My address is: ':'Hi Kris! I found TrueScoop online and I\'m interested in '+plan+' for '+st.dogs+(st.dogs===4?'+':'')+' dog'+(st.dogs>1?'s':'')+' ('+y.n.replace('¼','1/4').replace('½','1/2')+' yard). The site quoted $'+per+(f.k==='o'?'+':' per visit')+'. My address is: ';
+const msg='Hi Kris! I found TrueScoop online and I\'m interested in '+plan+' for '+st.dogs+(st.dogs===4?'+':'')+' dog'+(st.dogs>1?'s':'')+' ('+y.n.replace('¼','1/4').replace('½','1/2')+' yard). The site quoted $'+per+(f.k==='o'?plus:' per visit')+'. My address is: ';
 const sms='sms:+14438239696?&body='+encodeURIComponent(msg);
 document.querySelectorAll('a.smsl').forEach(a=>{a.href=sms;});
-const bk=!touched?'Hi Kris! I\'d like to book TrueScoop.\nNumber of dogs: \nName: \nAddress: \nBest day for service: ':'Hi Kris! I\'d like to book TrueScoop: '+plan+' for '+st.dogs+(st.dogs===4?'+':'')+' dog'+(st.dogs>1?'s':'')+' ('+y.n.replace('¼','1/4').replace('½','1/2')+' yard), $'+per+(f.k==='o'?'+':' per visit')+'.\nName: \nAddress: \nBest day for service: ';
-document.querySelectorAll('a[href="/start"],a.bookl').forEach(a=>{a.classList.add('bookl');a.href='sms:+14438239696?&body='+encodeURIComponent(bk);});
 }
 document.getElementById('quote').addEventListener('click',e=>{
 const b=e.target.closest('.pills button');if(!b)return;
-touched=true;const box=b.parentElement,k=box.dataset.k;st[k]=k==='dogs'?Number(b.dataset.v):b.dataset.v;draw();
+const box=b.parentElement,k=box.dataset.k;st[k]=k==='dogs'?Number(b.dataset.v):b.dataset.v;draw();
 const nb=box.querySelector('[data-v="'+b.dataset.v+'"]');if(nb)nb.focus();
 });
 document.getElementById('ptab').innerHTML=F.map(f=>'<tr><td>'+f.n+'</td><td class="n">$'+f.v+(f.k==='o'?'+':'')+'</td><td class="n">'+(f.x?'+$'+f.x:'Included')+'</td></tr>').join('');
