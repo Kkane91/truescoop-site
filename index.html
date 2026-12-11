@@ -18,8 +18,8 @@
    COLOUR cream ground, field green fields, gold accent; night is deep green
    TYPE Archivo 900 display + Archivo text
    LAYOUT nav; hero title + quote card over the yard scene; bands down to a green footer */
-:root{color-scheme:light dark;--bg:light-dark(#F4EFE4,#14201A);--ink:light-dark(#1E2B22,#EEF0EA);--soft:light-dark(#5B6157,#B9C2B6);--g:#2E5E3A;--g2:light-dark(#2E5E3A,#7FB98E);--gold:#E9B44C;--card:light-dark(#FFFFFF,#1D2C24);--line:light-dark(#DCD3C1,#33443A)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#F4EFE4,#14201A);--ink:light-dark(#1E2B22,#EEF0EA);--soft:light-dark(#5B6157,#B9C2B6);--g:#2E5E3A;--g2:light-dark(#2E5E3A,#7FB98E);--gold:#E9B44C;--card:light-dark(#FFFFFF,#1D2C24);--line:light-dark(#DCD3C1,#33443A)}
+:root,:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -65,9 +65,7 @@ nav .call{color:var(--gold);font-weight:900;white-space:nowrap;text-decoration:n
 </svg>
 
 <style>
-.hero{position:relative;background:linear-gradient(#F7E7C4,#F4EFE4 70%);color:#1E2B22;overflow:hidden}
-:root[data-theme=dark] .hero{background:linear-gradient(#1C3326,#14201A 70%);color:#EEF0EA}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(#1C3326,#14201A 70%);color:#EEF0EA}}
+.hero{position:relative;background:linear-gradient(#8ECDF0,#C4E6F8 45%,#EAF4F2 72%,#F4EFE4);color:#1E2B22;overflow:hidden}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:start;padding:clamp(32px,5vw,64px) max(5vw,16px) 0}
 .hero h1{font-size:clamp(38px,5.4vw,60px);color:var(--g2)}
 .hero p.lead{font-size:19px;max-width:30em;margin:16px 0 22px}
@@ -161,7 +159,7 @@ nav .call{color:var(--gold);font-weight:900;white-space:nowrap;text-decoration:n
 .plans tr:last-child td{border-bottom:0}
 .band.alt{background:color-mix(in srgb,var(--g) 8%,var(--bg))}
 .band.alt{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%232E5E3A' opacity='.045'%3E%3Cellipse cx='30' cy='38' rx='9' ry='8'/%3E%3Ccircle cx='19' cy='26' r='4'/%3E%3Ccircle cx='27' cy='21' r='4'/%3E%3Ccircle cx='35' cy='21' r='4'/%3E%3Ccircle cx='42' cy='27' r='4'/%3E%3Cg transform='translate(56 56) rotate(20)'%3E%3Cellipse cx='30' cy='38' rx='9' ry='8'/%3E%3Ccircle cx='19' cy='26' r='4'/%3E%3Ccircle cx='27' cy='21' r='4'/%3E%3Ccircle cx='35' cy='21' r='4'/%3E%3Ccircle cx='42' cy='27' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat}
-.hills{position:relative;padding-bottom:0}
+.hills{position:relative;padding-bottom:0;background:linear-gradient(#F4EFE4 30%,#CFEAF8)}
 .hills .wrap{padding-bottom:clamp(24px,4vw,48px)}
 .hillstrip{display:block;width:calc(100% + 2*max(5vw,16px));margin-inline:calc(-1*max(5vw,16px));height:clamp(90px,11vw,140px)}
 @media(max-width:600px){.plans th,.plans td{padding:10px 8px;font-size:14px}}
@@ -197,8 +195,8 @@ nav .call{color:var(--gold);font-weight:900;white-space:nowrap;text-decoration:n
 <ul class="towns" style="margin-top:10px"><li style="background:transparent;color:var(--g2);border:2px solid var(--g2)">Bel Air South</li><li style="background:transparent;color:var(--g2);border:2px solid var(--g2)">Fallston</li><li style="background:transparent;color:var(--g2);border:2px solid var(--g2)">Abingdon</li><li style="background:transparent;color:var(--g2);border:2px solid var(--g2)">Jarrettsville</li><li style="background:transparent;color:var(--g2);border:2px solid var(--g2)">Benson</li></ul>
 </div>
 <svg class="hood" viewBox="0 0 560 400" role="img" aria-label="Illustrated Bel Air neighborhood: houses with fenced backyards, trees and a happy dog playing on clean grass under a warm sun">
-<rect width="560" height="400" rx="24" fill="#F7E7C4"/>
-<circle cx="450" cy="86" r="46" fill="#E9B44C"/><circle cx="450" cy="86" r="62" fill="#E9B44C" opacity=".18"/>
+<defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ECDF0"/><stop offset=".6" stop-color="#D3EDF9"/></linearGradient></defs><rect width="560" height="400" rx="24" fill="url(#hsky)"/>
+<circle cx="450" cy="86" r="46" fill="#E9B44C"/><circle cx="450" cy="86" r="62" fill="#FFF3C4" opacity=".55"/>
 <path d="M60 70 q18 -16 36 0 q14 -12 28 2 h-64z" fill="#fff" opacity=".9"/><path d="M250 50 q20 -18 40 0 q16 -12 30 2 h-70z" fill="#fff" opacity=".9"/>
 <path d="M0 210 Q140 160 280 190 T560 180 V400 H0Z" fill="#A9CF8F"/>
 <g transform="translate(40 128)"><rect x="0" y="40" width="120" height="74" fill="#E8DCC4"/><path d="M-10 44 L60 0 L130 44Z" fill="#2E5E3A"/><rect x="18" y="60" width="28" height="24" fill="#FFF6DF"/><rect x="74" y="68" width="26" height="46" fill="#2E5E3A"/></g>
