@@ -6,7 +6,7 @@
 <title>TrueScoop Pet Waste Removal</title>
 <meta name="description" content="TrueScoop is Bel Air, MD's locally owned dog poop removal service. Weekly yard scooping from $20 a visit, no contracts, photo after every visit. Based in Bel Air North, serving Bel Air, Forest Hill, Churchville and nearby Harford County.">
 <meta property="og:title" content="TrueScoop Pet Waste Removal · Bel Air, MD">
-<meta property="og:description" content="Weekly dog poop scooping from $20 a visit. First scoop free. No contracts.">
+<meta property="og:description" content="Weekly dog poop scooping from $20 a visit. $25 off your first month. No contracts.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%232E5E3A'/%3E%3Ctext x='50' y='66' text-anchor='middle' font-family='Arial' font-weight='900' font-size='48' fill='%23E9B44C'%3ET%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="Website for TrueScoop Pet Waste Removal, a local dog poop scooping service in Bel Air, Maryland. Visitors see an illustrated backyard, build an instant price quote by dogs, visit frequency and yard size, and read how service works, the towns served and common questions. Text buttons open a pre-written message with the chosen quote. Green, gold and cream hometown badge style, like a small-business landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,7 +81,7 @@ nav .call{color:var(--gold);font-weight:900;white-space:nowrap;text-decoration:n
 <div>
 <h1>A clean yard every week. Without lifting a scoop.</h1>
 <p class="lead">TrueScoop is Bel Air's locally owned pet waste removal service. We scoop the whole yard, bag it, latch your gate and text you a photo when we're done.</p>
-<div class="offer"><b>Your first scoop is free</b> with any recurring plan · then from $20 a visit · no contracts</div>
+<div class="offer"><b>$25 off your first month</b> with any recurring plan · then from $20 a visit · no contracts</div>
 <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#quote">Get my price</a><a class="btn smsl" style="background:transparent;border:2px solid var(--g2);color:var(--g2)" href="sms:+14438239696">Text us for a quote</a></div>
 </div>
 <div id="quote-slot"></div>
@@ -156,13 +156,14 @@ nav .call{color:var(--gold);font-weight:900;white-space:nowrap;text-decoration:n
 </style>
 <section class="band alt" id="pricing"><div class="wrap">
 <h2>Simple pricing</h2>
-<p style="max-width:40em">Prices are per visit for one dog on a yard up to a quarter acre. Recurring plans are billed every 4 weeks. Yards that haven't been scooped in a while may need a one-time first cleanup, quoted before we start.</p>
+<p style="max-width:40em">Prices are per visit for one dog on a yard up to a quarter acre. Recurring plans are billed every 4 weeks. Every recurring plan starts with a one-time first cleanup, billed separately (see below).</p>
 <div style="overflow-x:auto"><table class="plans">
 <thead><tr><th>Plan</th><th style="text-align:right">1 dog</th><th style="text-align:right">Each extra dog</th></tr></thead>
 <tbody id="ptab"></tbody>
 </table></div>
 <p style="margin:14px 0 0;font-size:15px">Yards about ½ acre add $5 a visit; about 1 acre add $10.</p>
-<p style="margin:6px 0 0;font-size:15px"><b>First scoop's on us:</b> start any recurring plan and your first visit is free (one per household). If your yard needs an initial cleanup first, we take $25 off it instead.</p>
+<p style="margin:6px 0 0;font-size:15px"><b>Every plan starts with a first cleanup.</b> Before your regular visits begin, we clean up the whole yard once. It's billed separately from your plan and priced by how long it's been since the yard was last scooped (up to 3 dogs): the price of one weekly visit (from $20) if it was in the last 2 weeks, $90 for 3 weeks to a month, and from $125 if it's been longer. You'll see the estimate before you sign up, and heavy buildup is confirmed before we start.</p>
+<p style="margin:6px 0 0;font-size:15px"><b>$25 off your first month:</b> new recurring customers get $25 off their first 4-week bill (one per household).</p>
 <p style="margin:6px 0 0;font-size:15px">One-time cleanups for up to 3 dogs: $60 if the yard was scooped in the last 2 weeks, $90 for 2 to 6 weeks, and from $125 for longer (we quote first).</p>
 <p style="margin:6px 0 0;font-size:15px">Most of Bel Air pays no travel fee. Homes 5 to 8 driving miles from our base add $5 a visit; 8 to 12 miles add $10. We waive it once 3 neighbors near you sign up, so tell your friends.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="btn" href="https://client.sweepandgo.com/truescoop-ea9a4/register">Book online</a><a class="btn" style="background:transparent;border:2px solid var(--g2);color:var(--g2)" href="#quote">Calculate my price</a></div>
@@ -247,7 +248,7 @@ const per=(f.k==='o'?c.v:f.v)+f.x*(st.dogs-1)+(f.k==='o'?y.v*3:y.v);
 const plus=f.k==='o'&&c.k==='d'?'+':'';
 document.getElementById('pv').textContent='$'+per+plus;
 document.getElementById('pu').textContent=f.k==='o'?(plus?'starting price':'one-time price'):f.u;
-document.getElementById('pn').textContent=(f.per?('Your first visit is free, then $'+per*f.per+' every 4 weeks, billed automatically. Cancel anytime.'):(plus?'Heavy buildup is quoted before we start, so you know the price first.':'Up to 3 dogs included. Want it every week after? Weekly service is $20 a visit, no contract.'))+(st.dogs===4?' More than 4 dogs? Text us for a custom price.':'');
+document.getElementById('pn').textContent=(f.per?('$'+per*f.per+' every 4 weeks, billed automatically, with $25 off your first bill. Plus a one-time first cleanup to start: from $20 if your yard was scooped in the last 2 weeks, more if it\'s been longer. Cancel anytime.'):(plus?'Heavy buildup is quoted before we start, so you know the price first.':'Up to 3 dogs included. Want it every week after? Weekly service is $20 a visit, no contract.'))+(st.dogs===4?' More than 4 dogs? Text us for a custom price.':'');
 document.getElementById('bookq').textContent=f.k==='o'?'Book my cleanup':'Book '+f.n.toLowerCase()+' service';
 const plan=f.k==='o'?'a one-time yard cleanup':f.n.toLowerCase()+' service';
 const msg='Hi Kris! I found TrueScoop online and I\'m interested in '+plan+' for '+st.dogs+(st.dogs===4?'+':'')+' dog'+(st.dogs>1?'s':'')+' ('+y.n.replace('¼','1/4').replace('½','1/2')+' yard). The site quoted $'+per+(f.k==='o'?plus:' per visit')+'. My address is: ';
