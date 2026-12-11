@@ -267,5 +267,94 @@ fence.innerHTML=h;
 draw();
 }
 </script>
+<style>
+#bk{border:0;padding:0;border-radius:20px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#bk::backdrop{background:rgba(20,32,26,.6)}
+#bk .in{padding:22px 20px 20px}
+#bk h3{font-size:26px;color:var(--g2);margin-bottom:4px}
+#bk .sub{color:var(--soft);font-size:15px;margin:0 0 14px}
+#bk .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:transparent;color:var(--ink);font-size:28px;cursor:pointer;border-radius:50%}
+#bk .mh{display:flex;align-items:center;justify-content:space-between;font-weight:900;margin:6px 0 8px}
+#bk .mh button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+#bk .mh button:disabled{opacity:.3;cursor:default}
+#bk .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+#bk .dw{font-size:12px;font-weight:700;color:var(--soft);padding:4px 0}
+#bk .d{aspect-ratio:1;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:0}
+#bk .d:hover:not(:disabled){border-color:var(--g2)}
+#bk .d:disabled{border-color:transparent;color:var(--soft);opacity:.45;cursor:default;text-decoration:line-through}
+#bk .d[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+#bk .e{visibility:hidden}
+#bk .pick{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:light-dark(#EEF3EC,#233A2C);font-size:15px}
+#bk .pick b{color:var(--g2)}
+#bk label{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
+#bk input{width:100%;min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:0 12px}
+#bk .go{width:100%;margin-top:16px}
+#bk .skip{display:block;text-align:center;margin-top:12px;font-size:14px;color:var(--soft)}
+#bk .err{color:#C0392B;font-size:14px;margin-top:8px;min-height:1em}
+</style>
+<dialog id="bk" aria-labelledby="bkt">
+<div class="in" style="position:relative">
+<button class="x" type="button" aria-label="Close" data-close>&times;</button>
+<h3 id="bkt">Pick your first cleanup day!</h3>
+<p class="sub">Choose a day that works for you. Recurring visits usually land on that same weekday after.</p>
+<div class="mh"><button type="button" id="bkp" aria-label="Previous month">&lsaquo;</button><span id="bkm"></span><button type="button" id="bkn" aria-label="Next month">&rsaquo;</button></div>
+<div class="grid" id="bkg"></div>
+<div class="pick" id="bkpick" hidden></div>
+<form id="bkf" name="booking" method="POST" data-netlify="true" netlify-honeypot="company">
+<input type="hidden" name="form-name" value="booking">
+<input type="hidden" name="date"><input type="hidden" name="plan">
+<p hidden><label>Company <input name="company"></label></p>
+<label for="bkname">Your name</label><input id="bkname" name="name" autocomplete="name" required>
+<label for="bkphone">Mobile number</label><input id="bkphone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+<div class="err" id="bke" role="alert"></div>
+<button class="btn go" type="submit">Continue to sign up!</button>
+</form>
+<a class="skip" id="bks" href="https://client.sweepandgo.com/truescoop-ea9a4/register">Not sure yet? Skip and sign up</a>
+</div>
+</dialog>
+<script>
+{
+const URL_REG='https://client.sweepandgo.com/truescoop-ea9a4/register';
+const dlg=document.getElementById('bk'),g=document.getElementById('bkg'),m=document.getElementById('bkm'),pick=document.getElementById('bkpick'),f=document.getElementById('bkf'),er=document.getElementById('bke');
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const today=new Date();today.setHours(0,0,0,0);
+const first=new Date(today);first.setDate(first.getDate()+1);
+const last=new Date(today);last.setDate(last.getDate()+28);
+let view=new Date(first.getFullYear(),first.getMonth(),1),sel=null;
+const ok=d=>d>=first&&d<=last&&d.getDay()!==0;
+const fmt=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+function render(){
+m.textContent=view.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+document.getElementById('bkp').disabled=view<=new Date(first.getFullYear(),first.getMonth(),1);
+document.getElementById('bkn').disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>last;
+let h=DAYS.map(d=>'<div class="dw">'+d[0]+'</div>').join('');
+const n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+for(let i=0;i<view.getDay();i++)h+='<span class="e"></span>';
+for(let i=1;i<=n;i++){const d=new Date(view.getFullYear(),view.getMonth(),i);const s=sel&&+d===+sel;
+h+='<button type="button" class="d" data-t="'+(+d)+'"'+(ok(d)?'':' disabled')+' aria-pressed="'+s+'" aria-label="'+fmt(d)+(d.getDay()===0?' (closed Sundays)':'')+'">'+i+'</button>';}
+g.innerHTML=h;
+}
+g.addEventListener('click',e=>{const b=e.target.closest('.d');if(!b||b.disabled)return;sel=new Date(+b.dataset.t);render();
+pick.hidden=false;pick.innerHTML='First cleanup: <b>'+fmt(sel)+'</b><br>After that, usually every '+sel.toLocaleDateString('en-US',{weekday:'long'})+'. Kris will text you to confirm!';er.textContent='';});
+document.getElementById('bkp').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render();};
+document.getElementById('bkn').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render();};
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close();});
+f.addEventListener('submit',async e=>{
+e.preventDefault();
+if(!sel){er.textContent='Tap a day on the calendar first!';return;}
+f.date.value=fmt(sel);
+const q=document.getElementById('bookq');f.plan.value=q?q.textContent.replace(/^Book /,''):'';
+const btn=f.querySelector('.go');btn.disabled=true;btn.textContent='One sec...';
+try{await Promise.race([fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}),new Promise(r=>setTimeout(r,2500))]);}catch(_){}
+location.href=URL_REG;
+});
+document.addEventListener('click',e=>{
+const a=e.target.closest('a[href="'+URL_REG+'"]');
+if(!a||a.id==='bks'||e.metaKey||e.ctrlKey||typeof dlg.showModal!=='function')return;
+e.preventDefault();render();dlg.showModal();
+});
+}
+</script>
+
 </body>
 </html>
