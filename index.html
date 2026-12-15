@@ -370,11 +370,7 @@ const btn=f.querySelector('.go');btn.disabled=true;btn.textContent='One sec...';
 try{await Promise.race([fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}),new Promise(r=>setTimeout(r,2500))]);}catch(_){}
 location.href=URL_REG;
 });
-document.addEventListener('click',e=>{
-const a=e.target.closest('a[href="'+URL_REG+'"]');
-if(!a||a.id==='bks'||e.metaKey||e.ctrlKey||typeof dlg.showModal!=='function')return;
-e.preventDefault();render();dlg.showModal();
-});
+// Book buttons now go straight to Sweep&Go sign-up (date-picker pop-up disabled).
 }
 </script>
 
